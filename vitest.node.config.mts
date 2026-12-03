@@ -1,12 +1,13 @@
 import { defineConfig } from 'vitest/config';
-import tsconfigPaths from 'vite-tsconfig-paths';
-import { NODE_TARGET } from './electron.vite.config.mjs';
+import { NODE_TARGET } from './vite-config.mjs';
 
 export default defineConfig({
   build: {
     target: NODE_TARGET,
   },
-  plugins: [tsconfigPaths()],
+  resolve: {
+    tsconfigPaths: true,
+  },
   test: {
     include: ['src/main/**/*.{spec,test}.ts', 'src/preload/**/*.{spec,test}.ts', 'src/shared/**/*.{spec,test}.ts'],
     environment: 'node',

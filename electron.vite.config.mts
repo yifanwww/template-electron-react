@@ -1,9 +1,6 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'electron-vite';
-import tsconfigPaths from 'vite-tsconfig-paths';
-
-export const NODE_TARGET = 'node24.18';
-export const BROWSER_TARGET = 'chrome150';
+import { BROWSER_TARGET, NODE_TARGET } from './vite-config.mjs';
 
 export default defineConfig({
   main: {
@@ -21,7 +18,9 @@ export default defineConfig({
         exclude: ['electron-store'],
       },
     },
-    plugins: [tsconfigPaths()],
+    resolve: {
+      tsconfigPaths: true,
+    },
   },
   preload: {
     build: {
@@ -37,17 +36,22 @@ export default defineConfig({
       // we need to bundle all dependencies in preload scripts
       externalizeDeps: false,
     },
-    plugins: [tsconfigPaths()],
+    resolve: {
+      tsconfigPaths: true,
+    },
   },
   renderer: {
     build: {
       target: BROWSER_TARGET,
       outDir: './out/renderer',
-      rollupOptions: {
-        input: 'src/renderer/index.html',
+      rolldownOptions: {
+        input: 'index.html',
       },
       copyPublicDir: true,
     },
-    plugins: [react(), tsconfigPaths()],
+    plugins: [react()],
+    resolve: {
+      tsconfigPaths: true,
+    },
   },
 });

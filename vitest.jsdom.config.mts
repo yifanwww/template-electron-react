@@ -1,13 +1,15 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
-import tsconfigPaths from 'vite-tsconfig-paths';
-import { BROWSER_TARGET } from './electron.vite.config.mjs';
+import { BROWSER_TARGET } from './vite-config.mjs';
 
 export default defineConfig({
   build: {
     target: BROWSER_TARGET,
   },
-  plugins: [react(), tsconfigPaths()],
+  plugins: [react()],
+  resolve: {
+    tsconfigPaths: true,
+  },
   test: {
     include: ['src/renderer/**/*.{spec,test}.{ts,tsx}'],
     environment: 'jsdom',

@@ -4,7 +4,7 @@
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A524-brightgreen)](package.json)
 
-A template for building cross-platform desktop applications with **Electron**, **React 19**, and **TypeScript 6/7** — powered by Vite for fast HMR and electron-builder for packaging.
+A template for building cross-platform desktop applications with **Electron**, **React**, and **TypeScript** — powered by Vite for fast HMR and electron-builder for packaging.
 
 > **Template usage:** after creating your project from this template, search for `template-electron-react` and replace all occurrences with your application name.
 
@@ -15,10 +15,10 @@ A template for building cross-platform desktop applications with **Electron**, *
 | Desktop framework | [Electron](https://www.electronjs.org/) 43                                            |
 | UI library        | [React](https://react.dev/) 19                                                        |
 | Language          | [TypeScript](https://www.typescriptlang.org/) 6/7                                     |
-| Build tool        | [electron-vite](https://electron-vite.org/) 5 (Vite-based)                            |
+| Build tool        | [electron-vite](https://electron-vite.org/) 6 (Vite-based)                            |
 | Packaging         | [electron-builder](https://www.electron.build/) 26                                    |
 | Package manager   | [pnpm](https://pnpm.io/) 12                                                           |
-| Testing           | [Vitest](https://vitest.dev/) 4 + [Testing Library](https://testing-library.com/)     |
+| Testing           | [Vitest](https://vitest.dev/) 5 + [Testing Library](https://testing-library.com/)     |
 | Linting           | [ESLint](https://eslint.org/) 9 (flat config) + [Stylelint](https://stylelint.io/) 17 |
 | Formatting        | [Prettier](https://prettier.io/) 3                                                    |
 
@@ -111,7 +111,7 @@ This template follows Electron's **secure multi-process architecture**:
 │         ▼                                 │
 │  ┌──────────────────────────────────┐     │
 │  │        Renderer Process          │     │
-│  │  (Chromium — React 19, React     │     │
+│  │  (Chromium — React, React        │     │
 │  │   Router, CSS Modules)           │     │
 │  │                                  │     │
 │  │  src/renderer/                   │     │
@@ -169,7 +169,7 @@ import { MainWindow } from '@renderer/MainWindow';
 
 ## Testing
 
-This project uses **Vitest 4**. Tests are split into two environments:
+This project uses **Vitest**. Tests are split into two environments:
 
 ### Renderer Tests (`pnpm run test:jsdom`)
 
