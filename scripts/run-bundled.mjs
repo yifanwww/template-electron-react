@@ -11,7 +11,7 @@ if (os.platform() === 'win32') {
 } else if (os.platform() === 'darwin') {
   const binary = path.resolve(
     root,
-    `release/${packageJson.version}/mac-${os.arch()}/Template Electron React/Contents/MacOS/Template Electron React`,
+    `release/${packageJson.version}/mac-${os.arch()}/Template Electron React.app/Contents/MacOS/Template Electron React`,
   );
   child.spawn(binary, [], { cwd: root, stdio: 'inherit' });
 } else {
