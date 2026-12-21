@@ -2,6 +2,8 @@ name: Regular Jobs
 
 on:
   push:
+    branches:
+      - '**'
     paths-ignore:
       - '**.md'
       - 'docs/**'
