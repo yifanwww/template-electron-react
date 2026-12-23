@@ -1,6 +1,6 @@
 # template-electron-react
 
-[![Version](https://img.shields.io/badge/version-0.17.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.18.0-blue)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A524-brightgreen)](package.json)
 
@@ -10,17 +10,17 @@ A template for building cross-platform desktop applications with **Electron**, *
 
 ## Tech Stack
 
-| Layer             | Technology                                                                            |
-| ----------------- | ------------------------------------------------------------------------------------- |
-| Desktop framework | [Electron](https://www.electronjs.org/) 43                                            |
-| UI library        | [React](https://react.dev/) 19                                                        |
-| Language          | [TypeScript](https://www.typescriptlang.org/) 6/7                                     |
-| Build tool        | [electron-vite](https://electron-vite.org/) 6 (Vite-based)                            |
-| Packaging         | [electron-builder](https://www.electron.build/) 26                                    |
-| Package manager   | [pnpm](https://pnpm.io/) 12                                                           |
-| Testing           | [Vitest](https://vitest.dev/) 5 + [Testing Library](https://testing-library.com/)     |
-| Linting           | [ESLint](https://eslint.org/) 9 (flat config) + [Stylelint](https://stylelint.io/) 17 |
-| Formatting        | [Prettier](https://prettier.io/) 3                                                    |
+| Layer             | Technology                                                                             |
+| ----------------- | -------------------------------------------------------------------------------------- |
+| Desktop framework | [Electron](https://www.electronjs.org/) 45                                             |
+| UI library        | [React](https://react.dev/) 19                                                         |
+| Language          | [TypeScript](https://www.typescriptlang.org/) 6/7                                      |
+| Build tool        | [electron-vite](https://electron-vite.org/) 6 (Vite-based)                             |
+| Packaging         | [electron-builder](https://www.electron.build/) 26                                     |
+| Package manager   | [pnpm](https://pnpm.io/) 12                                                            |
+| Testing           | [Vitest](https://vitest.dev/) 5 + [Testing Library](https://testing-library.com/)      |
+| Linting           | [ESLint](https://eslint.org/) 10 (flat config) + [Stylelint](https://stylelint.io/) 18 |
+| Formatting        | [Prettier](https://prettier.io/) 3                                                     |
 
 ## Prerequisites
 

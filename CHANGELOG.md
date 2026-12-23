@@ -1,5 +1,86 @@
 # CHANGELOG
 
+## template-electron-react v0.18.0 (2026-12-23)
+
+### What's Changed
+
+#### 🔨 Build & Tooling
+
+- Upgrade to Electron 45, electron-vite 6 and Vite 8. Pin pnpm to 12.21.0.
+- Move compiled output from `build/` to `out/`. Reserve `build/` for electron-builder assets such as icons. If your app needs files from `resources/` at runtime, include them explicitly with `extraResources` in `electron-builder.yaml`.
+- Add macOS support to `pnpm run run-bundled`.
+- Combine the Node.js and jsdom test suites into two Vitest projects in `vitest.config.mts`. Run `pnpm run test --coverage` for a combined coverage report.
+- Skip CI for documentation-only changes and avoid running regular jobs again on tag pushes.
+
+#### 📁 Project Structure
+
+- Move shared IPC definitions from `src/shared/apis/` to `src/shared/app/`, `src/shared/logging/` and `src/shared/api-types.ts`.
+- Remove the Web Vitals reporting boilerplate and custom assertion helpers.
+
+#### ✨ Features & Improvements
+
+- Store window positions and sizes in `app-state.json`. Keep user preferences in `settings.json`. Existing window state in `settings.json` is not migrated automatically.
+- Simplify the main process logging API with `createLogger()` and `createManagedLogger()`. Prefix log context keys with `_` to avoid conflicts with caller-provided metadata.
+- Rename the preload bridge from `__API_LOGGER` to `__API_LOGGING`. Replace calls to `log()` and `verbose()` with one of the supported methods (`debug()`, `info()`, `warn()` or `error()`).
+
+#### 🧹 Code Quality
+
+- Add tests for valid and invalid settings and window state files.
+- Consolidate ESLint rules in `eslint.config.mjs` and switch to `eslint-plugin-import-x`. Drop CSS property ordering rules from Stylelint.
+
+### Dependency Changes
+
+```
+- Add
+  - eslint-plugin-import-x              ^4.20.4
+  - jsdom                               ^31.3.0
+- Upgrade
+  - @testing-library/jest-dom           ^7.0.0    -> ^8.0.0
+  - @testing-library/react              ^16.3.2   -> ^16.3.3
+  - @testing-library/user-event         ^14.6.1   -> ^14.6.15
+  - @types/node                         ^24.13.3  -> ^24.19.5
+  - @types/react                        ^19.2.18  -> ^19.3.4
+  - @types/react-dom                    ^19.2.4   -> ^19.3.0
+  - @typescript/native                  npm:typescript@7.0.2 -> npm:typescript@7.1.2
+  - @vitejs/plugin-react                ^5.2.0    -> ^6.4.0
+  - @vitest/coverage-v8                 ^4.1.10   -> ^5.1.2
+  - electron                            43.4.1    -> 45.8.2
+  - electron-builder                    ^26.15.3  -> ^26.18.0
+  - electron-store                      ^11.0.2   -> ^12.0.0
+  - electron-vite                       ^5.0.0    -> ^6.0.0
+  - es-toolkit                          ^1.50.0   -> ^1.54.0
+  - eslint                              ^9.39.5   -> ^10.17.0
+  - eslint-import-resolver-typescript   ^4.4.5    -> ^4.4.6
+  - globals                             ^17.9.0   -> ^17.15.1
+  - lint-staged                         ^17.3.0   -> ^17.7.1
+  - postcss                             ^8.5.25   -> ^8.5.35
+  - prettier                            3.9.6     -> 3.10.3
+  - react                               ^19.2.8   -> ^19.3.1
+  - react-dom                           ^19.2.8   -> ^19.3.1
+  - react-router                        ^8.3.0    -> ^8.5.5
+  - rimraf                              ^6.1.3    -> ^6.1.6
+  - stylelint                           ^17.14.1  -> ^18.2.0
+  - stylelint-config-standard           ^40.0.0   -> ^41.1.0
+  - typescript-eslint                   ^8.65.0   -> ^8.77.0
+  - vite                                ^7.3.0    -> ^8.4.5
+  - vitest                              ^4.1.10   -> ^5.1.2
+  - yargs-parser                        ^22.0.0   -> ^22.0.1
+- Remove
+  - @eslint/js
+  - @types/confusing-browser-globals
+  - @vitest/eslint-plugin
+  - confusing-browser-globals
+  - eslint-config-prettier
+  - eslint-plugin-import
+  - eslint-plugin-prettier
+  - eslint-plugin-react
+  - eslint-plugin-react-hooks
+  - stylelint-config-recess-order
+  - stylelint-order
+  - vite-tsconfig-paths
+  - web-vitals
+```
+
 ## template-electron-react v0.17.0 (2026-08-27)
 
 ### What's Changed
