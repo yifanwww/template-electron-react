@@ -81,8 +81,7 @@ template-electron-react/
 ├── electron-builder.yaml      # electron-builder configuration
 ├── eslint.config.mjs          # ESLint flat config
 ├── tsconfig.json              # TypeScript configuration
-├── vitest.jsdom.config.mts    # Vitest jsdom configuration
-├── vitest.node.config.mts     # Vitest node configuration
+├── vitest.config.mts          # Vitest projects for jsdom and Node.js
 └── package.json
 ```
 
@@ -161,7 +160,7 @@ import { MainWindow } from '@renderer/MainWindow';
 | `pnpm run format`           | Format all code with Prettier                          |
 | `pnpm run test`             | Run all tests (jsdom + node)                           |
 | `pnpm run test:jsdom`       | Run renderer tests (jsdom environment)                 |
-| `pnpm run test:node`        | Run main & shared tests (node environment)             |
+| `pnpm run test:node`        | Run main, preload & shared tests (Node.js)             |
 | `pnpm run clean`            | Remove all build artifacts and caches                  |
 | `pnpm run clean:build`      | Remove `out/` and `release/`                           |
 | `pnpm run clean:dev`        | Remove `coverage/` and Vite cache                      |
@@ -169,7 +168,7 @@ import { MainWindow } from '@renderer/MainWindow';
 
 ## Testing
 
-This project uses **Vitest**. Tests are split into two environments:
+Run both Vitest projects with `pnpm run test` or generate a combined coverage report with `pnpm run test --coverage`.
 
 ### Renderer Tests (`pnpm run test:jsdom`)
 

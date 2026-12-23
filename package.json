@@ -22,9 +22,9 @@
     "prepare": "husky",
     "preview": "electron-vite preview --config electron.vite.config.mts --skipBuild",
     "run-bundled": "node ./scripts/run-bundled.mjs",
-    "test": "pnpm run test:jsdom && pnpm run test:node",
-    "test:jsdom": "vitest run --config vitest.jsdom.config.mts",
-    "test:node": "vitest run --config vitest.node.config.mts",
+    "test": "vitest run",
+    "test:jsdom": "vitest run --project jsdom",
+    "test:node": "vitest run --project node",
     "typecheck": "pnpm run typecheck:src && pnpm run typecheck:config",
     "typecheck:config": "tsc --project tsconfig.config.json --noEmit --incremental false --composite false",
     "typecheck:src": "tsc --project tsconfig.json --noEmit --incremental false"
