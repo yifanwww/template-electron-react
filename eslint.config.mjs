@@ -1,4 +1,5 @@
-import pluginImport from 'eslint-plugin-import';
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
+import { importX } from 'eslint-plugin-import-x';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
@@ -11,12 +12,8 @@ export default defineConfig([
   {
     name: 'app-eslint/settings',
     settings: {
-      'import/internal-regex': '^@(main|preload|renderer|shared)/',
-      'import/resolver': {
-        typescript: {
-          project: './tsconfig.json',
-        },
-      },
+      'import-x/internal-regex': '^@(main|preload|renderer|shared)/',
+      'import-x/resolver-next': [createTypeScriptImportResolver({ project: './tsconfig.json' })],
     },
   },
   {
@@ -44,16 +41,16 @@ export default defineConfig([
     name: 'app-eslint/architectural-boundaries',
     files: ['src/**/*.{ts,tsx}'],
     plugins: {
-      import: pluginImport,
+      'import-x': importX,
     },
     rules: {
-      // https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/no-restricted-paths.md
+      // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-restricted-paths.md
       // Enforces ARCHITECTURE.md process-layer import boundaries:
       //   main     → shared only (no renderer, no preload)
       //   renderer → shared only (no main, no preload)
       //   preload  → shared only (no main, no renderer)
       //   shared   → nothing from src/
-      'import/no-restricted-paths': [
+      'import-x/no-restricted-paths': [
         'error',
         {
           zones: [
