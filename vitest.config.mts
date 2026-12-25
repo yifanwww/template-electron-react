@@ -25,6 +25,10 @@ export default defineConfig({
         test: {
           name: 'node',
           environment: 'node',
+          // Let the store tests mock node:fs for both reads and atomic writes.
+          server: {
+            deps: { inline: ['electron-store', 'conf', 'atomically', 'stubborn-fs'] },
+          },
           include: ['src/{main,preload,shared}/**/*.{spec,test}.ts'],
         },
       },

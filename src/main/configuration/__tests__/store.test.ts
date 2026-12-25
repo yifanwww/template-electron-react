@@ -1,73 +1,53 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it, vi } from 'vitest';
-import { Store, type IStoreLocation } from '../store';
+import { vol } from 'memfs';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { appInfo } from '../../appInfo';
+import { Store } from '../store';
 import type { IWindowState } from '../window';
 
-vi.mock('../../appInfo');
+vi.mock('node:fs', () => import('memfs'));
+vi.mock('../../appInfo', () => ({
+  appInfo: { userDataPath: path.resolve('test-user-data') },
+}));
 
-interface MockStore extends Omit<Store, '_getSettingsStoreLocation' | '_getAppStateStoreLocation'> {
-  _getSettingsStoreLocation(): IStoreLocation;
-  _getAppStateStoreLocation(): IStoreLocation;
+const settingsPath = path.join(appInfo.userDataPath, 'settings.json');
+const appStatePath = path.join(appInfo.userDataPath, 'app-state.json');
+
+beforeEach(() => {
+  vol.reset();
+});
+
+function seedJson(filePath: string, data: Record<string, unknown>) {
+  vol.fromJSON({ [filePath]: JSON.stringify(data) });
 }
 
-const FIXTURES_DIR = path.join(import.meta.dirname, './stores');
-
-function readJson(filePath: string): Record<string, unknown> | null {
-  if (!fs.existsSync(filePath)) {
-    return null;
-  }
+function readJson(filePath: string): Record<string, unknown> {
   return JSON.parse(fs.readFileSync(filePath, 'utf8')) as Record<string, unknown>;
 }
 
 describe('reading and writing settings.json', () => {
   it('loads and writes values from a valid settings file', () => {
-    vi.spyOn(Store.prototype as unknown as MockStore, '_getSettingsStoreLocation').mockReturnValue({
-      name: 'settings-valid',
-      cwd: FIXTURES_DIR,
-    });
-
-    const defaultValidRestoreLastWindowState = false;
-
+    seedJson(settingsPath, { restoreLastWindowState: false });
     const store = new Store();
 
-    expect(store.getRestoreLastWindowState()).toBe(defaultValidRestoreLastWindowState);
+    expect(store.getRestoreLastWindowState()).toBe(false);
 
-    {
-      store.setRestoreLastWindowState(true);
+    store.setRestoreLastWindowState(true);
+    expect(readJson(settingsPath).restoreLastWindowState).toBe(true);
 
-      const settings = readJson(path.join(FIXTURES_DIR, 'settings-valid.json'));
-      expect(settings?.restoreLastWindowState).toBe(true);
-    }
-
-    {
-      store.setRestoreLastWindowState(defaultValidRestoreLastWindowState);
-
-      const settings = readJson(path.join(FIXTURES_DIR, 'settings-valid.json'));
-      expect(settings?.restoreLastWindowState).toBe(defaultValidRestoreLastWindowState);
-    }
+    store.setRestoreLastWindowState(false);
+    expect(readJson(settingsPath).restoreLastWindowState).toBe(false);
   });
 
   it('rejects an invalid settings file', () => {
-    vi.spyOn(Store.prototype as unknown as MockStore, '_getSettingsStoreLocation').mockReturnValue({
-      name: 'settings-invalid',
-      cwd: FIXTURES_DIR,
-    });
+    seedJson(settingsPath, { restoreLastWindowState: 1 });
 
-    expect(() => new Store()['settingsStore']).toThrow(/Config schema violation/);
+    expect(() => new Store().getRestoreLastWindowState()).toThrow(/Config schema violation/);
   });
 
   it('applies defaults when no settings file exists', () => {
-    vi.spyOn(Store.prototype as unknown as MockStore, '_getSettingsStoreLocation').mockReturnValue({
-      name: 'settings-empty',
-      cwd: FIXTURES_DIR,
-    });
-
-    const store = new Store();
-
-    expect(store.getRestoreLastWindowState()).toBe(true);
-
-    fs.rmSync(path.join(FIXTURES_DIR, 'settings-empty.json'), { force: true });
+    expect(new Store().getRestoreLastWindowState()).toBe(true);
   });
 });
 
@@ -85,64 +65,30 @@ describe('reading and writing app-state.json', () => {
   }
 
   it('loads and writes window state from a valid app-state file', () => {
-    vi.spyOn(Store.prototype as unknown as MockStore, '_getAppStateStoreLocation').mockReturnValue({
-      name: 'app-state-valid',
-      cwd: FIXTURES_DIR,
-    });
-
-    const defaultValidWindowState = {
-      x: 10,
-      y: 20,
-      width: 1280,
-      height: 720,
-      maximized: false,
-      fullScreen: false,
-    };
-
+    const initialMain = windowState({ x: 10, y: 20 });
+    seedJson(appStatePath, { window: { main: initialMain } });
     const store = new Store();
 
-    expect(store.getWindowState('main')).toStrictEqual(defaultValidWindowState);
+    expect(store.getWindowState('main')).toStrictEqual(initialMain);
 
-    {
-      const state = windowState({ x: 1, y: 2, width: 800, height: 600 });
-      store.setWindowState('main', state);
-      store.setWindowState('another', windowState({ x: 1 }));
+    const main = windowState({ x: 1, y: 2, width: 800, height: 600 });
+    const another = windowState({ x: 1 });
+    store.setWindowState('main', main);
+    store.setWindowState('another', another);
+    expect(readJson(appStatePath).window).toStrictEqual({ main, another });
 
-      const appState = readJson(path.join(FIXTURES_DIR, 'app-state-valid.json'));
-      expect(appState?.window).toStrictEqual({
-        main: state,
-        another: windowState({ x: 1 }),
-      });
-    }
-
-    {
-      store.setWindowState('main', defaultValidWindowState);
-      store.setWindowState('another', undefined);
-
-      const appState = readJson(path.join(FIXTURES_DIR, 'app-state-valid.json'));
-      expect(appState?.window).toStrictEqual({ main: defaultValidWindowState });
-    }
+    store.setWindowState('main', initialMain);
+    store.setWindowState('another', undefined);
+    expect(readJson(appStatePath).window).toStrictEqual({ main: initialMain });
   });
 
   it('rejects an invalid app-state file', () => {
-    vi.spyOn(Store.prototype as unknown as MockStore, '_getAppStateStoreLocation').mockReturnValue({
-      name: 'app-state-invalid',
-      cwd: FIXTURES_DIR,
-    });
+    seedJson(appStatePath, { window: { main: windowState({ x: 10, y: 20, width: 0 }) } });
 
-    expect(() => new Store()['appStateStore']).toThrow(/Config schema violation/);
+    expect(() => new Store().getWindowState('main')).toThrow(/Config schema violation/);
   });
 
   it('returns undefined when no app-state file exists', () => {
-    vi.spyOn(Store.prototype as unknown as MockStore, '_getAppStateStoreLocation').mockReturnValue({
-      name: 'app-state-empty',
-      cwd: FIXTURES_DIR,
-    });
-
-    const store = new Store();
-
-    expect(store.getWindowState('main')).toBeUndefined();
-
-    fs.rmSync(path.join(FIXTURES_DIR, 'app-state-empty.json'), { force: true });
+    expect(new Store().getWindowState('main')).toBeUndefined();
   });
 });
