@@ -161,9 +161,9 @@ import { MainWindow } from '@renderer/MainWindow';
 | `pnpm run test`             | Run all tests (jsdom + node)                           |
 | `pnpm run test:jsdom`       | Run renderer tests (jsdom environment)                 |
 | `pnpm run test:node`        | Run main, preload & shared tests (Node.js)             |
-| `pnpm run clean`            | Remove all build artifacts and caches                  |
+| `pnpm run clean`            | Run `clean:build` followed by `clean:dev`              |
 | `pnpm run clean:build`      | Remove `out/` and `release/`                           |
-| `pnpm run clean:dev`        | Remove `coverage/` and Vite cache                      |
+| `pnpm run clean:dev`        | Remove `coverage/` and clear Vite and Vitest caches    |
 | `pnpm run run-bundled`      | Run the bundled Electron app directly with Node        |
 
 ## Testing

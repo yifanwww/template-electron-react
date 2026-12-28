@@ -9,7 +9,7 @@
     "build": "electron-vite build --config electron.vite.config.mts",
     "clean": "pnpm run clean:build && pnpm run clean:dev",
     "clean:build": "rimraf out release",
-    "clean:dev": "rimraf coverage node_modules/.vite",
+    "clean:dev": "rimraf coverage node_modules/.vite node_modules/.vite-temp node_modules/.vitest-cache",
     "dev": "electron-vite dev --config electron.vite.config.mts --watch",
     "dist:mac": "electron-builder build --config electron-builder.yaml --publish never --mac",
     "dist:win": "electron-builder build --config electron-builder.yaml --publish never --win",
