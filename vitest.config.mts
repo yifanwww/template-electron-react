@@ -7,7 +7,6 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   test: {
-    mockReset: true,
     restoreMocks: true,
     coverage: {
       include: ['src/{main,preload,shared}/**/*.ts', 'src/renderer/**/*.{ts,tsx}'],
